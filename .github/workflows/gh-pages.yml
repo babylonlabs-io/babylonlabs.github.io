@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2 https://github.com/actions/checkout/releases/tag/v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 https://github.com/actions/setup-node/releases/tag/v4.4.0
@@ -39,24 +41,20 @@ jobs:
         include:
           - environment: dev
             branch: dev
-            s3_bucket: devnet-dapp-frontend-build-artifacts
-            account: 537927626649
           - environment: production
             branch: main
-            s3_bucket: mainnet-dapp-frontend-build-artifacts
-            account: 490721144737
 
     environment: ${{ matrix.environment }}
 
-    # For GitHub OIDC authentication to AWS
     permissions:
-      id-token: write
       contents: read
 
     steps:
       # Checkout code
       - name: Checkout code
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2 https://github.com/actions/checkout/releases/tag/v6.0.2
+        with:
+          persist-credentials: false
 
       # Set up Node.js environment
       - name: Setup Node.js
@@ -92,6 +90,76 @@ jobs:
       # branches build without uploading. A main commit goes to both buckets
       # so Deploy Dev in babylonlabs.github.io-actions can stage the same SHA
       # on dev before it is promoted to production.
+      - name: Package the build
+        if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        env:
+          DEPLOY_ENV: ${{ matrix.environment }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tar -czf "docs-website-${DEPLOY_ENV}-${SHA}.tar.gz" -C build .
+
+      - name: Hand the package to the publish job
+        if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 https://github.com/actions/upload-artifact/releases/tag/v4.6.2
+        with:
+          name: docs-website-${{ matrix.environment }}
+          path: docs-website-${{ matrix.environment }}-${{ github.sha }}.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - environment: dev
+            branch: dev
+            s3_bucket: devnet-dapp-frontend-build-artifacts
+            account: 537927626649
+          - environment: production
+            branch: main
+            s3_bucket: mainnet-dapp-frontend-build-artifacts
+            account: 490721144737
+
+    environment: ${{ matrix.environment }}
+
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+
+    steps:
+      - name: Download the package
+        if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0 https://github.com/actions/download-artifact/releases/tag/v4.3.0
+        with:
+          name: docs-website-${{ matrix.environment }}
+          path: ${{ runner.temp }}/docs-package
+
+      - name: Check the package
+        if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        env:
+          DEPLOY_ENV: ${{ matrix.environment }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          expected="docs-website-${DEPLOY_ENV}-${SHA}.tar.gz"
+          found=$(find "${RUNNER_TEMP}/docs-package" -mindepth 1 -printf '%P\n')
+          if [ "${found}" != "${expected}" ] || [ ! -f "${RUNNER_TEMP}/docs-package/${expected}" ] || [ -L "${RUNNER_TEMP}/docs-package/${expected}" ]; then
+            printf '::error::expected only %s in the build artifact, found: %s\n' "${expected}" "${found}" >&2
+            exit 1
+          fi
+
+      - name: Attest build provenance
+        if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2 https://github.com/actions/attest-build-provenance/releases/tag/v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/docs-package/docs-website-${{ matrix.environment }}-${{ github.sha }}.tar.gz
+          subject-name: docs-website-${{ matrix.environment }}-${{ github.sha }}.tar.gz
+
       - name: Configure AWS credentials
         if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1 https://github.com/aws-actions/configure-aws-credentials/releases/tag/v4.3.1
@@ -100,9 +168,12 @@ jobs:
           role-session-name: gha-s3-frontend-push
           aws-region: ${{ vars.AWS_ECR_REGION }}
 
-      # Upload to S3
       - name: Upload to S3
         if: github.ref == 'refs/heads/main' || github.ref == format('refs/heads/{0}', matrix.branch)
+        env:
+          DEPLOY_ENV: ${{ matrix.environment }}
+          S3_BUCKET: ${{ matrix.s3_bucket }}
+          SHA: ${{ github.sha }}
         run: |
-          tar -czf docs-${{ github.sha }}.tar.gz -C build .
-          aws s3 cp docs-${{ github.sha }}.tar.gz s3://${{ matrix.s3_bucket }}/docs-website/${{ github.sha }}.tar.gz
+          set -euo pipefail
+          aws s3 cp "${RUNNER_TEMP}/docs-package/docs-website-${DEPLOY_ENV}-${SHA}.tar.gz" "s3://${S3_BUCKET}/docs-website/${SHA}.tar.gz"
