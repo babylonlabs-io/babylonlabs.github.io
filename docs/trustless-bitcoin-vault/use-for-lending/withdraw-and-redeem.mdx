@@ -6,7 +6,7 @@ sidebar_position: 4
 
 # Withdraw & redeem
 
-This page covers **both layers** of the exit flow: the application-side withdrawal of collateral from your Aave v4 position, and the protocol-side peg-out that moves BTC back to Bitcoin. The application-side steps are specific to the Aave v4 integration; the Bitcoin-side redemption flow is handled by TBV.
+This page covers **both layers** of the exit flow: the application-side withdrawal of collateral from your Aave V4 position, and the protocol-side peg-out that moves BTC back to Bitcoin. The application-side steps are specific to the Aave V4 integration; the Bitcoin-side redemption flow is handled by TBV.
 
 Redemption (peg-out) is the reverse of vault creation. It unlocks the bitcoin sitting in the vault's Taproot output and sends it back to your Bitcoin address. This page covers the two paths you can take to redeem, what each step changes on Ethereum and on Bitcoin, and how long the round trip takes.
 
@@ -137,7 +137,7 @@ The collateral record exists only while your BTC is backing a borrowing position
 
 | Stage | Layer | Where | Duration |
 | --- | --- | --- | --- |
-| Repay debt on each borrowed reserve | Aave v4 application | Ethereum | Minutes |
+| Repay debt on each borrowed reserve | Aave V4 application | Ethereum | Minutes |
 | Withdraw collateral; close the collateral record; start redemption | App → protocol handoff | Ethereum | One transaction |
 | Bitcoin claim and assert broadcasts | TBV protocol | Bitcoin | Minutes to hours |
 | Challenge window | TBV protocol | Bitcoin | ~3 days |

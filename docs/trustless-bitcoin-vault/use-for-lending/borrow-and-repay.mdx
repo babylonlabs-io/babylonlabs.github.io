@@ -6,11 +6,11 @@ sidebar_position: 3
 
 # Borrow & repay
 
-This page describes borrow and repay flows on the **Aave v4 integration** — the first supported DeFi use case for TBV on the public testnet. TBV handles the Bitcoin vault underneath; the Aave v4 integration handles borrowing, repayment, health factor, and liquidation.
+This page describes borrow and repay flows on the **Aave V4 integration** — the first supported DeFi use case for TBV on the public testnet. TBV handles the Bitcoin vault underneath; the Aave V4 integration handles borrowing, repayment, health factor, and liquidation.
 
 This page covers borrowing USDC, USDT, or WBTC against an active vault, how interest accrues, and how to repay. The vault creation step that comes before is on [Create a vault](./create-a-vault.mdx). The redemption step that comes after is on [Withdraw & redeem](./withdraw-and-redeem.mdx).
 
-An activated vault becomes usable collateral automatically: the activation transaction moves the vault to `InUse` and the contracts create and supply the corresponding collateral record to the Aave v4 market. From there, the day-to-day life of a position is the standard DeFi borrow-and-repay loop, with vault-specific behaviour around collateral structure and liquidation. This page is the operating guide for that loop.
+An activated vault becomes usable collateral automatically: the activation transaction moves the vault to `InUse` and the contracts create and supply the corresponding collateral record to the Aave V4 market. From there, the day-to-day life of a position is the standard DeFi borrow-and-repay loop, with vault-specific behaviour around collateral structure and liquidation. This page is the operating guide for that loop.
 
 :::info Public-testnet caps
 Public-testnet caps on per-address total collateral and per-position vault count apply. See [Protocol parameters](../testnet-info/protocol-parameters.mdx) for the live numeric limits.
@@ -32,7 +32,7 @@ Borrowable assets on the current public testnet:
 * **USDT**
 * **WBTC**
 
-Each asset has its own interest rate, supply cap, and borrow cap configured at the Aave v4 Hub level.
+Each asset has its own interest rate, supply cap, and borrow cap configured at the Aave V4 Hub level.
 
 From the **Loans** section, click **Borrow**:
 
@@ -68,7 +68,7 @@ You can also return to **Borrow** repeatedly and borrow more as long as the resu
 
 Interest on borrowed assets accrues continuously, not at scheduled intervals.
 
-**Rate set by utilization.** Each asset's interest rate is a function of utilization: the ratio of total borrowed to total supplied for that asset on the Aave v4 Hub. Below the optimal utilization pivot, the rate climbs linearly at one slope; above the pivot, it climbs much faster.
+**Rate set by utilization.** Each asset's interest rate is a function of utilization: the ratio of total borrowed to total supplied for that asset on the Aave V4 Hub. Below the optimal utilization pivot, the rate climbs linearly at one slope; above the pivot, it climbs much faster.
 
 **Continuous accrual.** Interest is applied on every Ethereum block. There is no "interest cycle" or "billing period". The exact amount owed at any moment is the principal borrowed plus the interest accumulated up to that block.
 
@@ -140,7 +140,7 @@ Create and activate another vault. Once the activation transaction succeeds, the
 
 Activating another vault:
 
-* Creates an additional collateral record and supplies it to the Aave v4 market.
+* Creates an additional collateral record and supplies it to the Aave V4 market.
 * Increases the position's collateral value.
 * Raises the health factor.
 

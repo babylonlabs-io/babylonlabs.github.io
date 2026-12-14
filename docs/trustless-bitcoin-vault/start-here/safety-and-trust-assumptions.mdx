@@ -70,7 +70,7 @@ The protocol involves four operator types around the depositor. None has custody
 
 ### App Keeper
 
-* **What it does:** participates in peg-in setup for the application and, in the Aave v4 integration, acts as an Arbitrageur during liquidation settlement. The Arbitrageur role is specific to Aave v4 and may differ in future applications.
+* **What it does:** participates in peg-in setup for the application and, in the Aave V4 integration, acts as an Arbitrageur during liquidation settlement. The Arbitrageur role is specific to Aave V4 and may differ in future applications.
 * **What the depositor can do instead:** the configured App Keeper set is required during vault creation. At redemption time, the depositor can use the self-claim path with their WOTS keypair, claimer artifacts, and the pre-signed transaction graph.
 * **No custody:** as with the Vault Provider, no App Keeper spend can be assembled that was not committed at vault creation.
 

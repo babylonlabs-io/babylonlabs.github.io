@@ -32,7 +32,7 @@ export const PRODUCTS: Product[] = [
     title: 'TBV Testnet docs',
     link: '/trustless-bitcoin-vault/start-here/what-is-tbv/',
     icon: TbvDocsIcon,
-    text: 'Start with the open Testnet documentation for Babylon Trustless Bitcoin Vaults and the Aave v4 lending integration.',
+    text: 'Start with the open Testnet documentation for Babylon Trustless Bitcoin Vaults and the Aave V4 lending integration.',
   },
   {
     title: 'Create a vault',

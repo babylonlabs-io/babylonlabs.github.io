@@ -8,7 +8,7 @@ sidebar_position: 2
 
 ## The big picture
 
-**Babylon Trustless Bitcoin Vaults (TBV)** span two networks. BTC stays on the Bitcoin Network for the vault's entire lifetime. On Ethereum, a protocol contract tracks each vault's state and registers DeFi applications such as Aave v4. TBV's cross-chain proof and BTC release path rely on cryptographic evidence: no bridge, off-chain oracle, or wrapping custodian controls that path. Integrated applications can still use price oracles for lending decisions.
+**Babylon Trustless Bitcoin Vaults (TBV)** span two networks. BTC stays on the Bitcoin Network for the vault's entire lifetime. On Ethereum, a protocol contract tracks each vault's state and registers DeFi applications such as Aave V4. TBV's cross-chain proof and BTC release path rely on cryptographic evidence: no bridge, off-chain oracle, or wrapping custodian controls that path. Integrated applications can still use price oracles for lending decisions.
 
 Cross-chain state transitions are enforced through cryptography, not by a trusted intermediary:
 
@@ -39,9 +39,9 @@ Two safety properties are built into the peg-in flow:
 
 ![TBV peg-in flow: lock BTC, prepare vault, and activate vault through Ethereum coordination](/img/trustless-bitcoin-vault/confluence/start-here/how-it-works/TBV5-Peg-in%20Flow.png)
 
-## Activating a vault as collateral in Aave v4
+## Activating a vault as collateral in Aave V4
 
-An active vault is automatically supplied as collateral on the application chosen at peg-in. On activation, the BTC Vault Manager notifies the Aave v4 Adapter. The adapter creates an internal **collateral record** of the vault's BTC amount and supplies it to the **Babylon Core Lending Spoke**, the dedicated Aave v4 market that accepts it as collateral. The vault is appended to the depositor's borrowing position; subsequent activations add to the same position.
+An active vault is automatically supplied as collateral on the application chosen at peg-in. On activation, the BTC Vault Manager notifies the Aave V4 Adapter. The adapter creates an internal **collateral record** of the vault's BTC amount and supplies it to the **Babylon Core Lending Spoke**, the dedicated Aave V4 market that accepts it as collateral. The vault is appended to the depositor's borrowing position; subsequent activations add to the same position.
 
 A BTC vault is created for one specific application at peg-in and cannot be moved between applications later. The protocol is designed to support multiple applications, but each requires its own adapter and its own vaults; integration is not "out of the box".
 

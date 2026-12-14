@@ -61,7 +61,7 @@ const ITEMS: Item[] = [
     a: (
       <>
         The rate for each borrowable asset is a function of utilisation, the
-        ratio of borrowed to supplied for that asset on the Aave v4 Hub. Below
+        ratio of borrowed to supplied for that asset on the Aave V4 Hub. Below
         the optimal-utilisation pivot the rate climbs gently, and above it much
         faster. The displayed APR is what the borrower pays.{' '}
         <Link to={ROUTES.borrowRepay}>Borrow and repay</Link>

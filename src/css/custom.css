@@ -2128,21 +2128,14 @@ h2.anchor > code {
   @apply pl-4;
 }
 
-/* `nowrap` keeps a heading and its `#` anchor on one line, which only works
-   while the heading fits. Any longer title used to push past the viewport and
-   drag the whole page into horizontal scroll on a phone — the FAQ measured
-   618px of scroll width at 375px wide. Hold the behaviour where there is room
-   and let headings wrap below the sidebar breakpoint. */
+/* Headings used to be `nowrap` to keep the `#` anchor on the same line. That
+   only works while the heading fits: a long FAQ question ran past the content
+   column and over the table of contents on desktop, and pushed phones into
+   horizontal scroll. Let headings wrap at every width; `balance` evens out the
+   lines so the anchor rarely ends up alone. */
 h2.anchor,
 h3.anchor {
-  text-wrap: nowrap;
-}
-
-@media (max-width: 996px) {
-  h2.anchor,
-  h3.anchor {
-    text-wrap: wrap;
-  }
+  text-wrap: balance;
 }
 
 h2.anchor > code,

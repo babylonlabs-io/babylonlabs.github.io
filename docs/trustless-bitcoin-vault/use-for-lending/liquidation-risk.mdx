@@ -6,7 +6,7 @@ sidebar_position: 5
 
 # Liquidation risk
 
-This page describes liquidation in the context of the **Aave v4 integration** — the first supported DeFi use case for TBV on the public testnet.
+This page describes liquidation in the context of the **Aave V4 integration** — the first supported DeFi use case for TBV on the public testnet.
 
 Liquidation is what happens when your debt outgrows the value of your collateral. This page is written from the depositor's side: when it triggers, what gets seized, what you keep, and how to avoid it.
 
@@ -23,7 +23,7 @@ Health Factor = (Total Collateral Value × Collateral Factor) / Total Debt Value
 On the current Testnet, the collateral factor for BTC collateral is 78%. Two things move the health factor:
 
 * **BTC price drops.** Your BTC collateral loses value in USD terms while debt stays denominated in the borrowed token.
-* **Interest accrues.** Your debt grows continuously under the Aave v4 interest rate model.
+* **Interest accrues.** Your debt grows continuously under the Aave V4 interest rate model.
 
 Once the health factor crosses below 1.0, liquidation becomes available. In practice, professional liquidator bots compete for these events; once a position falls below 1.0, a liquidation typically clears within the next block or two.
 
@@ -46,7 +46,7 @@ A **Liquidation Liquidity Provider (LLP)** closes this gap. The LLP supplies ins
 
 Two liquidation paths exist once a position becomes liquidatable:
 
-* **Permissionless (LLP-routed).** The liquidator repays the debt and is settled instantly in a fungible wrapped-BTC asset, WBTC at launch, drawn from the LLP plus the liquidation bonus. The seized vault enters LLP escrow. The first LLP is the **BTCVault Swap Spoke** (the `BTCVaultSwap` contract), registered as its own WBTC spoke on the Aave v4 Hub.
+* **Permissionless (LLP-routed).** The liquidator repays the debt and is settled instantly in a fungible wrapped-BTC asset, WBTC at launch, drawn from the LLP plus the liquidation bonus. The seized vault enters LLP escrow. The first LLP is the **BTCVault Swap Spoke** (the `BTCVaultSwap` contract), registered as its own WBTC spoke on the Aave V4 Hub.
 * **Permissioned (direct redemption).** Restricted to registered Arbitrageurs, also called App Keepers, that took part in the vault's creation and hold its Bitcoin redeem key. They repay the debt and take the seized vault directly into the BTC redemption flow themselves, without drawing on LLP liquidity.
 
 ## What "liquidation" actually seizes

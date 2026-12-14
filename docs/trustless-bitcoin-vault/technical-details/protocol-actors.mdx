@@ -15,18 +15,18 @@ The protocol defines three types of operator that make up the Vault Keeper set:
 
 * **Vault Provider (VP).** A claimer and challenger: it drives the standard redemption claim and can also challenge an invalid claim. One VP is chosen per vault at peg-in and is fixed for that vault's life.
 * **Universal Challenger.** A challenger only: it monitors claims across every BTCVault, in every application, and challenges any that are invalid. It never claims a vault.
-* **App Keeper.** An application-scoped claimer and challenger. In the Aave v4 integration, App Keepers act as Arbitrageurs during liquidation settlement, claiming a seized vault through direct redemption, and they can also challenge an invalid claim.
+* **App Keeper.** An application-scoped claimer and challenger. In the Aave V4 integration, App Keepers act as Arbitrageurs during liquidation settlement, claiming a seized vault through direct redemption, and they can also challenge an invalid claim.
 
 All three take part in vault creation through the pre-signing (BABE) ceremony. They are distinguished by their claim and challenge rights during redemption, not by who sets up the vault.
 
 ## Depositor
 
-The depositor is the BTC holder who creates a vault and uses it in an application such as Aave v4. The depositor chooses the application and Vault Provider at vault creation, signs the depositor-controlled Bitcoin release paths, and keeps the local artifacts needed for recovery.
+The depositor is the BTC holder who creates a vault and uses it in an application such as Aave V4. The depositor chooses the application and Vault Provider at vault creation, signs the depositor-controlled Bitcoin release paths, and keeps the local artifacts needed for recovery.
 
 ### What the depositor does
 
 * **Vault creation.** The depositor starts peg-in, proves control of their Bitcoin key, broadcasts the Pre-PegIn Bitcoin transaction, and later reveals the activation secret on Ethereum.
-* **Application use.** In the Aave v4 integration, the depositor uses active vaults as collateral to borrow, repay, withdraw, or manage liquidation risk.
+* **Application use.** In the Aave V4 integration, the depositor uses active vaults as collateral to borrow, repay, withdraw, or manage liquidation risk.
 * **Artifact custody.** The depositor stores their WOTS keypair file and claimer artifacts. These are required for the self-claim fallback.
 * **Recovery and challenge.** If the Vault Provider is unavailable during redemption, the depositor can drive the Bitcoin claim themselves. If an invalid claim is posted, the depositor or a delegated operator can use the saved artifacts to challenge it.
 
@@ -59,7 +59,7 @@ Vault Providers register on-chain by submitting an Ethereum address, a Bitcoin x
 
 ## App Keeper
 
-App Keepers are **claimers and challengers**: in liquidation they claim a seized vault through direct redemption, and they can also challenge an invalid claim. They are application-scoped participants that take part in vault creation. In the [Aave v4 integration](./aave-v4-integration.mdx), App Keepers act as **Arbitrageurs** during liquidation settlement. That role is specific to the Aave application's design and may differ in future integrations.
+App Keepers are **claimers and challengers**: in liquidation they claim a seized vault through direct redemption, and they can also challenge an invalid claim. They are application-scoped participants that take part in vault creation. In the [Aave V4 integration](./aave-v4-integration.mdx), App Keepers act as **Arbitrageurs** during liquidation settlement. That role is specific to the Aave application's design and may differ in future integrations.
 
 ### What the App Keeper does
 
@@ -115,5 +115,5 @@ The protocol mixes permissioned and permissionless entry points:
 ## Related
 
 * [Protocol architecture](./protocol-architecture.mdx): the protocol mechanics that connect these actors.
-* [Aave v4 integration](./aave-v4-integration.mdx): how the App Keeper arbitrage role works in the lending application.
+* [Aave V4 integration](./aave-v4-integration.mdx): how the App Keeper arbitrage role works in the lending application.
 * [Glossary](../reference/glossary.mdx): definitions of the protocol-specific terms used here.
