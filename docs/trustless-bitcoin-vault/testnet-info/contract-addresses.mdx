@@ -23,19 +23,19 @@ Core contracts that manage vault accounting, protocol parameters, and the applic
 | `CapPolicy` | Per-application and per-address BTC exposure caps | [`0x33F95C5fA1Bd6ED45c682B9929F1847c3A489847`](https://sepolia.etherscan.io/address/0x33F95C5fA1Bd6ED45c682B9929F1847c3A489847) |
 | `FeeEscrow` | Collects the peg-in fee and distributes it to participants | [`0xED4CfDC79bEAEF1BF50f9A89d5211e9f6425b74d`](https://sepolia.etherscan.io/address/0xED4CfDC79bEAEF1BF50f9A89d5211e9f6425b74d) |
 
-## Aave v4 integration contracts
+## Aave V4 integration contracts
 
-Contracts deployed for the Aave v4 integration.
+Contracts deployed for the Aave V4 integration.
 
 | Contract | Purpose | Address |
 | --- | --- | --- |
 | `vaultBTC` | Internal collateral record (ERC-20 interface): transfer-restricted to protocol contracts, 8 decimals. Not a user asset. | [`0x2ba819663bDB2C51205997187e75eb7D092D3444`](https://sepolia.etherscan.io/address/0x2ba819663bDB2C51205997187e75eb7D092D3444) |
-| `BabylonCoreSpoke` | Dedicated Aave v4 market accepting collateral records | [`0xD1E3cE13B8a8Ca9DB5B42eD8b6D3F2CD8FfE9cc5`](https://sepolia.etherscan.io/address/0xD1E3cE13B8a8Ca9DB5B42eD8b6D3F2CD8FfE9cc5) |
+| `BabylonCoreSpoke` | Dedicated Aave V4 market accepting collateral records | [`0xD1E3cE13B8a8Ca9DB5B42eD8b6D3F2CD8FfE9cc5`](https://sepolia.etherscan.io/address/0xD1E3cE13B8a8Ca9DB5B42eD8b6D3F2CD8FfE9cc5) |
 | `AaveAdapter` | User-facing entry point for TBV-on-Aave operations | [`0x6A785E8fdF251E2aA758a6E1841e1470074f46BF`](https://sepolia.etherscan.io/address/0x6A785E8fdF251E2aA758a6E1841e1470074f46BF) |
 | `AaveAdapterConfig` | LLP registration, position-size parameters, resolver registration | [`0x483b7314027044B94fCC3189ef42cC1E9FFb5ee2`](https://sepolia.etherscan.io/address/0x483b7314027044B94fCC3189ef42cC1E9FFb5ee2) |
 | `AaveAdapterLiquidationPreview` | Read-only helper that computes the arguments for `liquidate` or `liquidateWithLLP`: debt to cover, exitBTC owed, and the vault that will be seized | [`0xc4E6A012F0Af0E8c2bc5F5062cC8aaCdA50F584C`](https://sepolia.etherscan.io/address/0xc4E6A012F0Af0E8c2bc5F5062cC8aaCdA50F584C) |
-| `AaveHub` | Main Aave v4 liquidity Hub: holds the collateral-record asset plus USDC and WBTC, drawn on by `BabylonCoreSpoke` | [`0xc551Cc801aCB95F9131A26081E495AEf960a2f37`](https://sepolia.etherscan.io/address/0xc551Cc801aCB95F9131A26081E495AEf960a2f37) |
-| `AaveHubStables` | Separate Aave v4 liquidity Hub for USDC, USDT, and WBTC, also drawn on by `BabylonCoreSpoke` | [`0xf5960351a45633821CD6Fc4A1da2d0f066Dd06Fc`](https://sepolia.etherscan.io/address/0xf5960351a45633821CD6Fc4A1da2d0f066Dd06Fc) |
+| `AaveHub` | Main Aave V4 liquidity Hub: holds the collateral-record asset plus USDC and WBTC, drawn on by `BabylonCoreSpoke` | [`0xc551Cc801aCB95F9131A26081E495AEf960a2f37`](https://sepolia.etherscan.io/address/0xc551Cc801aCB95F9131A26081E495AEf960a2f37) |
+| `AaveHubStables` | Separate Aave V4 liquidity Hub for USDC, USDT, and WBTC, also drawn on by `BabylonCoreSpoke` | [`0xf5960351a45633821CD6Fc4A1da2d0f066Dd06Fc`](https://sepolia.etherscan.io/address/0xf5960351a45633821CD6Fc4A1da2d0f066Dd06Fc) |
 
 ## Liquidation Liquidity Provider
 
@@ -45,7 +45,7 @@ The default LLP for BTC collateral liquidations. Other LLPs may be registered ov
 | --- | --- | --- |
 | `BTCVaultSwap` | Default LLP. Escrows seized vaults; pays liquidators WBTC immediately; Arbitrageurs later acquire escrowed vaults. | [`0x61cB6Da9380b624FD4133fa42bC3d150a060bDf6`](https://sepolia.etherscan.io/address/0x61cB6Da9380b624FD4133fa42bC3d150a060bDf6) |
 
-## App Keepers (Aave v4 integration)
+## App Keepers (Aave V4 integration)
 
 Registered per application in `ApplicationRegistry` (current version: 2). The BTC public key is the operator's current operation key, which is the key used to sign vault transactions.
 

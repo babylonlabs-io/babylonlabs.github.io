@@ -10,7 +10,7 @@ sidebar_label: FAQ
 ### Has any of this been audited?
 
 Yes. TBV has undergone independent security reviews across the full system,
-including its Solidity smart contracts, Aave v4 integration, BTCVault,
+including its Solidity smart contracts, Aave V4 integration, BTCVault,
 zero-knowledge provers and circuits, web services, and BABE cryptographic
 components.
 
@@ -52,7 +52,7 @@ financial products.
 A depositor locks native Bitcoin into a BTCVault in a UTXO on Bitcoin. After
 the vault is verified, the protocol creates a 1:1 collateral record
 representing that BTCVault on an integrated chain. Applications such as Aave
-v4 can recognize this collateral and allow borrowing against the underlying
+V4 can recognize this collateral and allow borrowing against the underlying
 native Bitcoin.
 
 ### What are the main benefits of using TBV to use my native Bitcoin as collateral?
@@ -84,7 +84,7 @@ and may be adjusted over time as additional phases are introduced.
 
 ### What is the roadmap beyond Aave?
 
-Native Bitcoin-backed borrowing on Aave v4 is the first use case of TBV. In
+Native Bitcoin-backed borrowing on Aave V4 is the first use case of TBV. In
 the near future, TBV-integrated applications can use native Bitcoin collateral
 for lending, BTC-backed stablecoins, credit cards, derivatives, insurance,
 options DEX, and other financial products.
@@ -99,10 +99,10 @@ script on the Bitcoin chain that locks your Bitcoin. It makes sure that:
 * You can unilaterally unlock and withdraw your Bitcoin anytime as long as
   doing so will not cause under-collateralization of your loan.
 * No one can move your Bitcoin unless your position is liquidated under the
-  integrated lending market's rules. In the Aave v4 integration, a liquidated
+  integrated lending market's rules. In the Aave V4 integration, a liquidated
   BTCVault is either escrowed in a Liquidation Liquidity Provider (LLP) until
   an App Keeper redeems it on Bitcoin, or redeemed directly by an App Keeper.
-  See [Aave v4 integration](/trustless-bitcoin-vault/technical-details/aave-v4-integration/).
+  See [Aave V4 integration](/trustless-bitcoin-vault/technical-details/aave-v4-integration/).
 
 ### Is my collateral segregated or pooled?
 
@@ -124,7 +124,7 @@ or bridges.
 ### How is my native Bitcoin on Bitcoin used as collateral on Ethereum?
 
 You lock native Bitcoin into a BTCVault on the Bitcoin chain. After the
-BTCVault is verified and activated, applications such as Aave v4 recognize
+BTCVault is verified and activated, applications such as Aave V4 recognize
 that as collateral and can allow borrowing against the underlying Bitcoin
 while it remains locked on Bitcoin.
 
@@ -185,7 +185,7 @@ to specific functions:
   invalid.
 * **App Keeper:** Every integrated application appoints its own set of App
   Keepers. App Keepers hold both claim and challenge rights for that
-  application's BTCVaults, such as the Arbitrageur in the Aave v4 integration.
+  application's BTCVaults, such as the Arbitrageur in the Aave V4 integration.
 * **Security Council:** An emergency backstop. By quorum, it can block payout
   on a specific BTCVault, but it cannot direct Bitcoin to any address.
   Protocol governance can pause Ethereum-side actions, including new
@@ -202,7 +202,7 @@ for the full role definitions.
 When you deposit native Bitcoin, it is locked into your own BTCVault. A
 pre-signed transaction graph defines the valid ways the BTCVault can be spent
 under the protocol rules. Once the vault is verified, TBV-integrated
-applications such as Aave v4 recognize the underlying Bitcoin as collateral.
+applications such as Aave V4 recognize the underlying Bitcoin as collateral.
 
 ### What is fixed when a vault is created?
 
@@ -299,7 +299,7 @@ permitted by the protocol.
 
 ### What can I borrow, and where?
 
-Through the current TBV integration with Aave v4, you can use your native
+Through the current TBV integration with Aave V4, you can use your native
 Bitcoin collateral to borrow ERC-20 assets supported by that Aave market.
 
 ### How do I get my Bitcoin back? How long does it take?
@@ -320,7 +320,7 @@ according to the BTCVault's predefined spending conditions.
 
 ### How is the interest rate set?
 
-Borrowing interest rates are determined by Aave v4, and you can check the
+Borrowing interest rates are determined by Aave V4, and you can check the
 current rate on [Aavescan](https://aavescan.com/).
 
 ### Why does repayment ask for two wallet confirmations?
@@ -378,7 +378,7 @@ for the full self-claim walkthrough.
 
 ### Where does the borrowing happen and who sets the terms?
 
-Borrowing takes place through the current Aave v4 integration, and you can
+Borrowing takes place through the current Aave V4 integration, and you can
 check the current terms on [Aavescan](https://aavescan.com/).
 
 ### Why is there a 3-day challenge window, and can it be shortened?
@@ -446,14 +446,14 @@ The surplus is not paid at its raw BTC value. It is discounted using the ratio
 of debt liquidated to collateral liquidated. For example, if \$24,000 of debt
 is cleared for \$25,000 of seized collateral, each dollar of over-seized
 collateral is valued at about \$0.96. See
-[Aave v4 integration](/trustless-bitcoin-vault/technical-details/aave-v4-integration/)
+[Aave V4 integration](/trustless-bitcoin-vault/technical-details/aave-v4-integration/)
 for details.
 
 ### Who can liquidate my position, and is it discretionary?
 
 Liquidation is rule-based, not discretionary. If your position reaches the
 liquidation threshold defined by the lending market, any address can trigger
-liquidation. In the Aave v4 integration there are two paths:
+liquidation. In the Aave V4 integration there are two paths:
 
 * **LLP-routed liquidation (permissionless):** The liquidator repays the debt
   and receives instant settlement (WBTC at launch) from a Liquidation
@@ -568,16 +568,16 @@ creation so you can recover independently.
 
 ## Getting started
 
-### Where can I get more information about native Bitcoin-backed borrowing with Aave v4 and public testnet?
+### Where can I get more information about native Bitcoin-backed borrowing with Aave V4 and public testnet?
 
 For technical documentation, see
 [What is TBV](/trustless-bitcoin-vault/start-here/what-is-tbv/).
 
-To try native Bitcoin-backed borrowing powered by TBV with Aave v4 on testnet,
+To try native Bitcoin-backed borrowing powered by TBV with Aave V4 on testnet,
 visit our app:
 [https://btc-vaults.testnet.babylonlabs.io/](https://btc-vaults.testnet.babylonlabs.io/)
 
-We welcome your feedback. Mainnet is targeted for Q4 2026.
+We welcome your feedback. Mainnet launch timeline is being finalized.
 
 ### What signing capability do I need?
 

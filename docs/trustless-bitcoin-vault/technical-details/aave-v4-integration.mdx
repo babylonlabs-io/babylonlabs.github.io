@@ -1,24 +1,24 @@
 ---
-title: Aave v4 integration
+title: Aave V4 integration
 sidebar_position: 3
 ---
 
-# Aave v4 integration
+# Aave V4 integration
 
-This page describes the **Aave v4 integration**: the first DeFi application registered with the TBV protocol. TBV handles vault creation, redemption, and protocol-level security. Aave v4 uses active BTC vaults as collateral through the Aave adapter. For the underlying protocol, see [How it works](../start-here/how-it-works.mdx) and [Protocol architecture](./protocol-architecture.mdx).
+This page describes the **Aave V4 integration**: the first DeFi application registered with the TBV protocol. TBV handles vault creation, redemption, and protocol-level security. Aave V4 uses active BTC vaults as collateral through the Aave adapter. For the underlying protocol, see [How it works](../start-here/how-it-works.mdx) and [Protocol architecture](./protocol-architecture.mdx).
 
-The Babylon Trustless Bitcoin Vaults (TBV) protocol is designed for multiple DeFi applications, though each integration requires its own adapter contracts. Aave v4 is the first integration. A BTC vault is created for a specific application at peg-in and cannot be moved between applications later.
+The Babylon Trustless Bitcoin Vaults (TBV) protocol is designed for multiple DeFi applications, though each integration requires its own adapter contracts. Aave V4 is the first integration. A BTC vault is created for a specific application at peg-in and cannot be moved between applications later.
 
 ## Architecture
 
-Aave v4 organizes lending into a hub-and-spoke architecture:
+Aave V4 organizes lending into a hub-and-spoke architecture:
 
-* **Aave v4 Hub.** Central liquidity contract. Lenders supply borrowable assets (USDC, USDT, WBTC) to the Hub and earn interest. The Hub holds the aggregate liquidity for each asset.
-* **Babylon Core Lending Spoke.** Dedicated lending market for BTC vault collateral. It has its own risk parameters, draws borrowable assets from the Aave v4 Hub when a depositor borrows, and restores them to the Hub on repay.
+* **Aave V4 Hub.** Central liquidity contract. Lenders supply borrowable assets (USDC, USDT, WBTC) to the Hub and earn interest. The Hub holds the aggregate liquidity for each asset.
+* **Babylon Core Lending Spoke.** Dedicated lending market for BTC vault collateral. It has its own risk parameters, draws borrowable assets from the Aave V4 Hub when a depositor borrows, and restores them to the Hub on repay.
 * **AaveAdapter.** User-facing entry point for the integration. It coordinates adding vaults as collateral, borrowing, repaying, withdrawing, and triggering redemption.
 * **AaveAdapterPositionProxy.** Per-depositor proxy contract that holds the depositor's lending position. One proxy is deployed for each depositor address on first deposit. Multiple vaults can back the same position. The proxy isolates per-depositor accounting, while shared adapter, spoke, oracle, and governance risks still apply to the integration as a whole.
 
-A borrow flows through the layers: depositor, AaveAdapter, position proxy, Babylon Core Lending Spoke, Aave v4 Hub. The Hub releases the borrowed tokens; they travel back the same path to the depositor. Repays follow the inverse direction.
+A borrow flows through the layers: depositor, AaveAdapter, position proxy, Babylon Core Lending Spoke, Aave V4 Hub. The Hub releases the borrowed tokens; they travel back the same path to the depositor. Repays follow the inverse direction.
 
 Two supporting contracts handle registration and read access:
 
@@ -27,7 +27,7 @@ Two supporting contracts handle registration and read access:
 
 ## Collateral record
 
-Aave v4 markets recognize collateral as an ERC-20 balance, but a **BTCVault** is an indivisible Bitcoin UTXO. To express that UTXO as an Aave-readable balance, the adapter creates a **collateral record** of the locked BTC for the Aave market to read. The record is a **transfer-restricted ERC-20** internal to the Aave Adapter — a technical requirement for expressing the vault as Aave-readable collateral, not a token users hold, trade, or bridge, and not a wrapped BTC. It is specific to this integration; another application would define its own equivalent. Key properties:
+Aave V4 markets recognize collateral as an ERC-20 balance, but a **BTCVault** is an indivisible Bitcoin UTXO. To express that UTXO as an Aave-readable balance, the adapter creates a **collateral record** of the locked BTC for the Aave market to read. The record is a **transfer-restricted ERC-20** internal to the Aave Adapter — a technical requirement for expressing the vault as Aave-readable collateral, not a token users hold, trade, or bridge, and not a wrapped BTC. It is specific to this integration; another application would define its own equivalent. Key properties:
 
 * **1:1 with BTC, 8-decimal precision.** The record tracks the vault's BTC amount exactly, matching Bitcoin's satoshi precision: one unit equals 1 BTC, and its smallest unit (10⁻⁸) equals one satoshi.
 * **Created and closed only.** A collateral record is created only when a vault is added as collateral and closed only when the vault is withdrawn or liquidated. There is no other way to create one.
@@ -47,7 +47,7 @@ Reserves available on the Babylon Core Lending Spoke at the public testnet:
 
 On the public testnet, these are mock assets deployed for testing. They carry the names USDC, USDT, and WBTC, but they are not the real assets and have no monetary value.
 
-Each asset has per-asset Hub-level configuration: add cap, draw cap, Aave reserve factor, and interest rate strategy. These values are configured at the Aave v4 Hub level and may change between testnet releases.
+Each asset has per-asset Hub-level configuration: add cap, draw cap, Aave reserve factor, and interest rate strategy. These values are configured at the Aave V4 Hub level and may change between testnet releases.
 
 Each asset accrues interest continuously based on utilization, the ratio of borrows to supply. Higher utilization means a higher borrow rate.
 
@@ -110,7 +110,7 @@ Multiple LLPs can register through `AaveAdapterConfig.registerLLP(address llp)`,
 
 The first registered LLP is the **BTCVault Swap Spoke** (the `BTCVaultSwap` contract). It is registered as its own Aave Hub spoke for WBTC liquidity, distinct from the Babylon Core Lending Spoke. Its flow:
 
-1. Liquidator calls `AaveAdapter.liquidateWithLLP(borrower, llp, amounts, priorityOrder, requestedTokens)`. The adapter routes the seized vault into BTCVault Swap Spoke escrow and pays the liquidator WBTC immediately, drawn from the Aave v4 Hub's WBTC reserve.
+1. Liquidator calls `AaveAdapter.liquidateWithLLP(borrower, llp, amounts, priorityOrder, requestedTokens)`. The adapter routes the seized vault into BTCVault Swap Spoke escrow and pays the liquidator WBTC immediately, drawn from the Aave V4 Hub's WBTC reserve.
 2. A registered Arbitrageur monitors escrowed vaults. They acquire one by calling `swapWbtcForVault(vaultId, maxWbtcIn)`, paying the Hub debt (principal + accrued interest). Acquisition is first-come-first-served on Ethereum.
 3. The Arbitrageur acquires vault ownership. They then initiate the standard peg-out flow on Bitcoin: a redemption proof, the claim transaction, the challenge period, and the payout.
 

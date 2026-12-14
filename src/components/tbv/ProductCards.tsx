@@ -63,7 +63,7 @@ export default function ProductCards(): JSX.Element {
         </h2>
         <p className="mt-4 max-w-xl text-base leading-[26px] text-muted-foreground">
           Without bridges, wrapped custody, or pooled BTC. The open Testnet docs
-          are the main entry point for creating a vault, borrowing on Aave v4,
+          are the main entry point for creating a vault, borrowing on Aave V4,
           and redeeming back to Bitcoin.
         </p>
       </div>

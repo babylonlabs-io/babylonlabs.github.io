@@ -46,8 +46,8 @@ Per-application and per-address BTC exposure limits enforced by the `CapPolicy` 
 
 | Parameter | Value | Description |
 | --- | --- | --- |
-| `totalCapBTC` (Aave app) | 10 BTC | Maximum total BTC across all users for the Aave v4 application |
-| `perAddressCapBTC` (Aave app) | 0.4 BTC | Maximum BTC per address for the Aave v4 application |
+| `totalCapBTC` (Aave app) | 10 BTC | Maximum total BTC across all users for the Aave V4 application |
+| `perAddressCapBTC` (Aave app) | 0.4 BTC | Maximum BTC per address for the Aave V4 application |
 
 ## Peg-in timing
 
@@ -71,7 +71,7 @@ Timelock parameters governing the claim, assert, and challenge windows during pe
 
 ## Liquidation parameters
 
-Thresholds used by the Aave v4 integration to determine when a position is liquidatable and how large the liquidator bonus is. Each liquidation seizes the position's head vault, so the amount seized is set by that vault's BTC amount rather than by a post-liquidation health target.
+Thresholds used by the Aave V4 integration to determine when a position is liquidatable and how large the liquidator bonus is. Each liquidation seizes the position's head vault, so the amount seized is set by that vault's BTC amount rather than by a post-liquidation health target.
 
 | Parameter | Value | Description |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ Each Vault Provider sets its own commission per vault, taken in BTC from the red
 | `name` | Native BTC | On-chain ERC-20 name of the collateral record (`vaultBTC` contract) |
 | `symbol` | `BTC` | On-chain ERC-20 symbol of the collateral record (internal accounting) |
 | `decimals` | 8 | Matches Bitcoin's satoshi precision (1 unit = 1 BTC = 100,000,000 satoshis) |
-| Transfer restrictions | Restricted to the Aave v4 integration | The collateral record is not freely transferable. It exists only as an internal accounting unit within the Aave Adapter. |
+| Transfer restrictions | Restricted to the Aave V4 integration | The collateral record is not freely transferable. It exists only as an internal accounting unit within the Aave Adapter. |
 
 ## Related
 

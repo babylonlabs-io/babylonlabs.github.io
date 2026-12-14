@@ -13,20 +13,20 @@ documentation.
 coordinates adding vaults as collateral, borrowing, repaying, withdrawing, and
 triggering redemption.
 
-**Aave v4 Hub.** The central liquidity contract in Aave v4 from which spokes
+**Aave V4 Hub.** The central liquidity contract in Aave V4 from which spokes
 draw borrowable assets. The Babylon Core Lending Spoke draws from the Hub when a
 depositor borrows; repays and liquidations restore liquidity.
 
 **App Keeper.** A Vault Keeper appointed by an integrated application. App
 Keepers hold both claim and challenge rights for that application's BTCVaults,
 under rules the application sets. Each application decides the additional role
-they take; in the Aave v4 integration, App Keepers act as Arbitrageurs.
+they take; in the Aave V4 integration, App Keepers act as Arbitrageurs.
 
 **Application Registry.** Ethereum contract listing the DeFi applications
 approved to receive vaults as collateral. Currently the only registered
-application is the Aave v4 integration.
+application is the Aave V4 integration.
 
-**Arbitrageur.** The App Keeper role in the Aave v4 integration. A permissioned
+**Arbitrageur.** The App Keeper role in the Aave V4 integration. A permissioned
 set with redemption rights: after a liquidation, an Arbitrageur buys an escrowed
 vault by repaying the WBTC debt, then redeems the BTC on Bitcoin once the
 challenge period passes.
@@ -37,9 +37,9 @@ vault creation. It uses a cut-and-choose protocol with many candidate
 garbled-circuit instances for dispute resolution. See
 [How it works](/trustless-bitcoin-vault/start-here/how-it-works/).
 
-**Babylon Core Lending Spoke.** A dedicated, isolated Aave v4 market that accepts
+**Babylon Core Lending Spoke.** A dedicated, isolated Aave V4 market that accepts
 collateral records for locked BTC vaults. It has its own risk parameters and
-draws borrowable assets from the Aave v4 Hub.
+draws borrowable assets from the Aave V4 Hub.
 
 **BitVM3.** Bitcoin-side construction family that lets a zero-knowledge proof
 generated off-chain be verified by Bitcoin's existing script capabilities,
@@ -53,8 +53,8 @@ Use **BTCVault** for the protocol product noun. Use "BTC vault" only when
 describing a generic Bitcoin vault.
 
 **BTCVault Swap Spoke.** The first Liquidation Liquidity Provider registered for
-the Aave v4 integration, deployed as the `BTCVaultSwap` contract and registered as
-its own WBTC spoke on the Aave v4 Hub, distinct from the Babylon Core Lending
+the Aave V4 integration, deployed as the `BTCVaultSwap` contract and registered as
+its own WBTC spoke on the Aave V4 Hub, distinct from the Babylon Core Lending
 Spoke. It lets a seized vault be swapped for a fungible asset so that liquidators
 on the permissionless path can be paid instantly. A registered App Keeper later
 acquires the escrowed vault and finalizes the BTC redemption on the Bitcoin
@@ -82,7 +82,7 @@ toward borrowing capacity. At the current public-testnet collateral factor of
 [Borrow & repay](/trustless-bitcoin-vault/use-for-lending/borrow-and-repay/).
 
 **Collateral record.** The on-chain record that recognizes the Bitcoin held in a
-BTCVault, used as collateral by a DeFi application. For the Aave v4 integration
+BTCVault, used as collateral by a DeFi application. For the Aave V4 integration
 it is created as a transfer-restricted ERC-20 record internal to the Aave
 Adapter so the market can recognize the vault as collateral — not a wrapped
 token, not transferable, and never held in user wallets.
@@ -142,7 +142,7 @@ collateral, can swap it for a fungible asset. The BTCVault Swap Spoke is the
 first such venue.
 
 **Liquidator.** A permissionless role, specific to lending integrations such as
-Aave v4. When a borrower's position becomes undercollateralized, a Liquidator
+Aave V4. When a borrower's position becomes undercollateralized, a Liquidator
 repays part of the debt and seizes only enough BTCVaults to cover the
 repayment.
 

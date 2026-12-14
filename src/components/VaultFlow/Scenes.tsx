@@ -870,7 +870,7 @@ export const SCENES: Scene[] = [
               cta="Confirm"
               rows={[
                 ['Network', 'Ethereum Sepolia'],
-                ['Contract', 'Aave v4 Pool'],
+                ['Contract', 'Aave V4 Pool'],
                 ['Borrow', '165.49688157 USDC'],
               ]}
             />
